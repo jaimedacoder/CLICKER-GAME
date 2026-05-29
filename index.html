@@ -1,0 +1,231 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultra Clicker Neon Edition</title>
+
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: sans-serif;
+        text-align: center;
+        background: #050607;
+        color: #f8ffe8;
+    }
+
+    .container {
+        max-width: 480px;
+        margin: 40px auto;
+        padding: 20px;
+        border-radius: 14px;
+        background: radial-gradient(circle at top, rgba(200,255,150,0.15), transparent 60%),
+                    radial-gradient(circle at bottom, rgba(255,255,120,0.12), transparent 60%),
+                    #050607;
+        box-shadow: 0 0 25px rgba(180, 255, 120, 0.25);
+        border: 1px solid rgba(200, 255, 150, 0.4);
+    }
+
+    h1, p {
+        text-shadow: 0 0 8px rgba(200, 255, 150, 0.7);
+        margin: 6px 0;
+    }
+
+    #score {
+        font-size: 40px;
+        font-weight: bold;
+    }
+
+    #gps {
+        font-weight: bold;
+        color: #eaff9a;
+    }
+
+    button {
+        width: 90%;
+        padding: 12px;
+        margin: 6px 0;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 10px;
+        border: 1px solid rgba(210, 255, 150, 0.6);
+        background: rgba(5, 10, 5, 0.8);
+        color: #f4ffe0;
+        transition: 0.18s;
+        box-shadow: 0 0 10px rgba(190, 255, 140, 0.25);
+    }
+
+    button:hover:enabled {
+        background: rgba(190, 255, 140, 0.16);
+        box-shadow: 0 0 18px rgba(210, 255, 150, 0.55);
+        transform: translateY(-1px) scale(1.03);
+    }
+
+    button:disabled {
+        opacity: 0.4;
+        cursor: default;
+        box-shadow: none;
+        transform: none;
+    }
+
+    .tabs {
+        display: flex;
+        justify-content: center;
+        margin: 12px 0 16px 0;
+        gap: 6px;
+    }
+
+    .tab {
+        padding: 8px 16px;
+        border-radius: 999px;
+        cursor: pointer;
+        background: rgba(10, 15, 5, 0.9);
+        border: 1px solid rgba(255, 255, 150, 0.5);
+        color: #ffffd0;
+        font-size: 14px;
+        transition: 0.18s;
+        box-shadow: 0 0 8px rgba(255, 255, 150, 0.25);
+    }
+
+    .tab:hover {
+        background: rgba(255, 255, 150, 0.18);
+        box-shadow: 0 0 14px rgba(255, 255, 150, 0.5);
+    }
+
+    .tab.active {
+        background: rgba(255, 255, 150, 0.28);
+        box-shadow: 0 0 18px rgba(255, 255, 150, 0.7);
+    }
+
+    .tab-content {
+        display: none;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
+
+    .particle {
+        position: absolute;
+        color: #f4ffe0;
+        font-size: 22px;
+        text-shadow: 0 0 10px rgba(210, 255, 150, 0.9);
+        animation: floatUp 1s ease-out forwards;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+        0% { opacity: 1; transform: translateY(0); }
+        100% { opacity: 0; transform: translateY(-40px); }
+    }
+
+    #hack-panel {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.8);
+        width: 360px;
+        background: #000;
+        color: #00ff66;
+        border: 3px solid #00ff66;
+        border-radius: 8px;
+        padding: 15px;
+        display: none;
+        z-index: 9999;
+        font-family: "VT323", monospace;
+        box-shadow: 0 0 25px #00ff66;
+        overflow: hidden;
+    }
+
+    #hack-panel.show {
+        display: block;
+        transform: translate(-50%, -50%) scale(1);
+        transition: 0.15s ease-out;
+    }
+
+    #hack-title {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        border-bottom: 1px solid #00ff66;
+        padding-bottom: 4px;
+        font-size: 18px;
+    }
+
+    #hack-close {
+        cursor: pointer;
+        padding: 2px 6px;
+        border: 1px solid #00ff66;
+        border-radius: 4px;
+    }
+
+    #hack-panel input {
+        width: 100%;
+        padding: 4px;
+        margin: 4px 0 6px 0;
+        background: #000;
+        color: #00ff66;
+        border: 1px solid #00ff66;
+        font-family: "VT323", monospace;
+    }
+
+    #hack-panel button {
+        width: 100%;
+        margin: 3px 0;
+        background: #001900;
+        color: #00ff66;
+        border: 1px solid #00ff66;
+        box-shadow: none;
+        border-radius: 4px;
+        font-size: 16px;
+    }
+
+    #hack-panel button:hover {
+        background: #003300;
+        transform: none;
+        box-shadow: 0 0 10px #00ff66;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Score: <span id="score">0</span></h1>
+    <p>Per Second: <span id="gps">0</span></p>
+
+    <button id="click-btn">CLICK</button>
+
+    <div class="tabs">
+        <div class="tab active" data-tab="click">Click</div>
+        <div class="tab" data-tab="auto">Auto</div>
+        <div class="tab" data-tab="special">Special</div>
+        <div class="tab" data-tab="prestige">Prestige</div>
+    </div>
+
+    <div id="click" class="tab-content active">
+        <button id="clicker-upgrade">Better Clicks (Cost: 15)</button>
+        <button id="double-click">Double Click (Cost: 200)</button>
+        <button id="triple-click">Triple Click (Cost: 600)</button>
+        <button id="click-burst">Click Burst +50 (Cost: 300)</button>
+        <button id="crit-click">Critical Clicks (Cost: 500)</button>
+        <button id="auto-click-boost">Auto Click Boost (Cost: 800)</button>
+    </div>
+
+    <div id="auto" class="tab-content">
+        <button id="auto-upgrade">Auto Clicker (Cost: 50)</button>
+        <button id="double-auto">Double Auto (Cost: 350)</button>
+        <button id="triple-auto">Triple Auto (Cost: 900)</button>
+        <button id="factory">Factory +5 GPS (Cost: 1200)</button>
+        <button id="overdrive">Overdrive x10 (Cost: 2000)</button>
+    </div>
+
+    <div id="special" class="tab-content">
+        <button id="mega-boost">Mega Boost x5 (Cost: 1000)</button>
+        <button id="golden-click">Golden Click +100</pre>
+        </body>
+    </html>
